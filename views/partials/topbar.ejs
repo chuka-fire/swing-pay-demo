@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
+    <span class="topbar-title"><%= typeof pageTitle !== 'undefined' ? pageTitle : '' %></span>
+  </div>
+  <div class="topbar-right">
+    <% if (typeof user !== 'undefined' && user) { %>
+      <span class="topbar-user">
+        <span class="user-avatar user-avatar--md avatar-color-<%= user.name.charCodeAt(0) % 8 %>"><%= user.name.charAt(0) %></span>
+        <strong><%= user.name %></strong>
+        <% if (user.role === 'admin') { %>
+          &middot; Admin
+        <% } %>
+      </span>
+    <% } %>
+  </div>
+</header>

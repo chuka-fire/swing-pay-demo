@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="landing-body">
+
+  <!-- ========== HERO ========== -->
+  <section class="landing-hero">
+    <div class="landing-hero__overlay"></div>
+    <div class="landing-hero__content">
+      <div class="landing-hero__brand">Swing<span>Pay</span></div>
+      <h1 class="landing-hero__title">Fintech Simulation Dashboard</h1>
+      <p class="landing-hero__subtitle">A full-stack fintech demo built with Node.js, Express, MongoDB, and EJS.<br />Explore wallets, transfers, referrals, and admin controls.</p>
+      <div class="landing-hero__actions">
+        <a href="/login" class="btn btn-primary btn-lg">Sign In</a>
+        <a href="/register" class="btn btn-outline-white btn-lg">Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="landing-section">
+    <div class="landing-container">
+      <h2 class="landing-section__title">What's Inside</h2>
+      <p class="landing-section__subtitle">Key features built into this demo</p>
+
+      <div class="landing-features">
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(49,103,243,0.12);color:var(--primary);">
+            <i data-lucide="wallet"></i>
+          </div>
+          <h3 class="landing-feature__title">Wallet & Balance</h3>
+          <p class="landing-feature__desc">Real-time balance tracking with full credit and debit history</p>
+        </div>
+
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(13,166,132,0.12);color:var(--success);">
+            <i data-lucide="send"></i>
+          </div>
+          <h3 class="landing-feature__title">User Transfers</h3>
+          <p class="landing-feature__desc">Send money to other users by email with balance validation</p>
+        </div>
+
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(244,161,77,0.12);color:var(--warning);">
+            <i data-lucide="gift"></i>
+          </div>
+          <h3 class="landing-feature__title">Referral Rewards</h3>
+          <p class="landing-feature__desc">Earn $10 when someone signs up using your referral code</p>
+        </div>
+
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(139,92,246,0.12);color:#8b5cf6;">
+            <i data-lucide="filter"></i>
+          </div>
+          <h3 class="landing-feature__title">Transaction Filters</h3>
+          <p class="landing-feature__desc">Filter transactions by type with interactive pill toggles</p>
+        </div>
+
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(239,52,99,0.12);color:var(--danger);">
+            <i data-lucide="shield"></i>
+          </div>
+          <h3 class="landing-feature__title">Admin Dashboard</h3>
+          <p class="landing-feature__desc">Manage users, credit or debit accounts, and view aggregate metrics</p>
+        </div>
+
+        <div class="card card-hover landing-feature">
+          <div class="stat-card__icon landing-feature__icon" style="background:rgba(8,145,178,0.12);color:#0891b2;">
+            <i data-lucide="scroll-text"></i>
+          </div>
+          <h3 class="landing-feature__title">Audit Logs</h3>
+          <p class="landing-feature__desc">Complete admin action history with timestamps and details</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="landing-section landing-section--alt">
+    <div class="landing-container">
+      <h2 class="landing-section__title">How It Works</h2>
+      <p class="landing-section__subtitle">Get started in three simple steps</p>
+
+      <div class="landing-steps">
+        <div class="landing-step">
+          <div class="landing-step__number">1</div>
+          <h3 class="landing-step__title">Create an account</h3>
+          <p class="landing-step__desc">Register with your email or use the demo credentials below</p>
+        </div>
+        <div class="landing-step">
+          <div class="landing-step__number">2</div>
+          <h3 class="landing-step__title">Explore the dashboard</h3>
+          <p class="landing-step__desc">View your balance, send transfers, and earn referral rewards</p>
+        </div>
+        <div class="landing-step">
+          <div class="landing-step__number">3</div>
+          <h3 class="landing-step__title">Try admin controls</h3>
+          <p class="landing-step__desc">Log in as admin to manage users, adjust balances, and view logs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEMO ACCESS ========== -->
+  <section class="landing-section">
+    <div class="landing-container">
+      <h2 class="landing-section__title">Try It Now</h2>
+      <p class="landing-section__subtitle">Use these credentials to explore immediately</p>
+
+      <div class="landing-demo">
+        <div class="card landing-demo__card">
+          <div class="landing-demo__badge badge badge-user">User</div>
+          <h3 class="landing-demo__role">Regular User</h3>
+          <div class="landing-demo__cred">
+            <div class="landing-demo__field">
+              <span class="landing-demo__label">Email</span>
+              <code class="landing-demo__value">user@test.com</code>
+            </div>
+            <div class="landing-demo__field">
+              <span class="landing-demo__label">Password</span>
+              <code class="landing-demo__value">password123</code>
+            </div>
+          </div>
+          <a href="/login" class="btn btn-primary btn-block">Sign In as User</a>
+        </div>
+
+        <div class="card landing-demo__card">
+          <div class="landing-demo__badge badge badge-admin">Admin</div>
+          <h3 class="landing-demo__role">Administrator</h3>
+          <div class="landing-demo__cred">
+            <div class="landing-demo__field">
+              <span class="landing-demo__label">Email</span>
+              <code class="landing-demo__value">admin@test.com</code>
+            </div>
+            <div class="landing-demo__field">
+              <span class="landing-demo__label">Password</span>
+              <code class="landing-demo__value">password123</code>
+            </div>
+          </div>
+          <a href="/login" class="btn btn-primary btn-block">Sign In as Admin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECH STACK ========== -->
+  <section class="landing-section landing-section--alt">
+    <div class="landing-container" style="text-align:center;">
+      <h2 class="landing-section__title">Built With</h2>
+      <div class="landing-tech">
+        <span class="landing-tech__badge">Node.js</span>
+        <span class="landing-tech__badge">Express</span>
+        <span class="landing-tech__badge">MongoDB Atlas</span>
+        <span class="landing-tech__badge">EJS</span>
+        <span class="landing-tech__badge">express-session</span>
+        <span class="landing-tech__badge">Lucide Icons</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="landing-footer">
+    &copy; <%= new Date().getFullYear() %> SwingPay &mdash; Fintech Simulation Dashboard
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

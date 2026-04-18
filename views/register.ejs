@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">Swing<span>Pay</span></div>
+      <h1>Create your account</h1>
+      <p class="subtitle">Start managing your finances in seconds</p>
+
+      <%- include('partials/flash') %>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/register" method="POST">
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" name="name" class="form-control" placeholder="John Doe" required autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" class="form-control" placeholder="Min. 6 characters" required autocomplete="new-password" />
+        </div>
+
+        <div class="form-group">
+          <label>Referral code <span class="text-light" style="font-weight:400;">(optional)</span></label>
+          <input type="text" name="referralCode" class="form-control" placeholder="e.g. A1B2C3" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <p class="footer-text">Already have an account? <a href="/login">Sign in</a></p>
+      <p class="footer-text">&larr; <a href="/">Back to home</a></p>
+    </div>
+  </div>
+</body>
+</html>

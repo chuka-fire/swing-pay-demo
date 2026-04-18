@@ -1,0 +1,84 @@
+<% var pageTitle = targetUser.name; var activePage = 'admin'; %>
+
+<p class="mb-2"><a href="/admin"><i data-lucide="arrow-left" class="back-icon"></i> Back to Admin</a></p>
+
+<div class="user-profile-header">
+  <div class="user-avatar avatar-color-<%= targetUser.name.charCodeAt(0) % 8 %>"><%= targetUser.name.charAt(0).toUpperCase() %></div>
+  <div>
+    <h1 class="page-title page-title--tight"><%= targetUser.name %></h1>
+    <span class="text-light"><%= targetUser.email %></span>
+    <span class="badge badge-<%= targetUser.role %> ml-half"><%= targetUser.role %></span>
+  </div>
+</div>
+
+<div class="card-grid card-grid-3">
+  <div class="stat-card stat-card--primary">
+    <div class="stat-card__icon"><i data-lucide="wallet"></i></div>
+    <div class="stat-card__body">
+      <div class="stat-card__label">Wallet Balance</div>
+      <div class="stat-card__value">$<%= targetUser.walletBalance.toFixed(2) %></div>
+    </div>
+  </div>
+  <div class="stat-card stat-card--success">
+    <div class="stat-card__icon"><i data-lucide="trending-up"></i></div>
+    <div class="stat-card__body">
+      <div class="stat-card__label">Credits</div>
+      <div class="stat-card__value"><%= transactions.filter(t => t.type === 'credit').length %></div>
+    </div>
+  </div>
+  <div class="stat-card stat-card--danger">
+    <div class="stat-card__icon"><i data-lucide="trending-down"></i></div>
+    <div class="stat-card__body">
+      <div class="stat-card__label">Debits</div>
+      <div class="stat-card__value"><%= transactions.filter(t => t.type === 'debit').length %></div>
+    </div>
+  </div>
+</div>
+
+<div class="card-grid card-grid-2">
+  <div class="card">
+    <div class="card-header">Referral Code</div>
+    <div class="referral-box">
+      <span class="referral-code"><%= targetUser.referralCode %></span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">Account Info</div>
+    <div class="info-row"><span class="text-light">Joined</span><span><%= new Date(targetUser.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></span></div>
+    <div class="info-row"><span class="text-light">Transactions</span><span class="fw-600"><%= transactions.length %></span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Transaction History (<%= transactions.length %>)</div>
+  <% if (transactions.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-state__icon"><img src="/img/empty-transactions.svg" alt="No transactions" /></div>
+      <div class="empty-state__text">No transactions yet</div>
+      <div class="empty-state__subtitle">This user has no transaction history</div>
+    </div>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% transactions.forEach(tx => { %>
+            <tr>
+              <td><%= new Date(tx.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+              <td><span class="badge badge-<%= tx.type %>"><%= tx.type %></span></td>
+              <td class="amount-cell <%= tx.type === 'credit' ? 'text-success' : 'text-danger' %>"><%= tx.type === 'credit' ? '+' : '-' %>$<%= tx.amount.toFixed(2) %></td>
+              <td><%= tx.description %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>

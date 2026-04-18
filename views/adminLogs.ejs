@@ -1,0 +1,49 @@
+<% var pageTitle = 'Audit Log'; var activePage = 'logs'; %>
+
+<p class="mb-2"><a href="/admin"><i data-lucide="arrow-left" class="back-icon"></i> Back to Admin</a></p>
+
+<h1 class="page-title">Audit Log</h1>
+
+<div class="stat-card stat-card--primary stat-card--inline">
+  <div class="stat-card__icon"><i data-lucide="list"></i></div>
+  <div class="stat-card__body">
+    <div class="stat-card__label">Total Actions</div>
+    <div class="stat-card__value"><%= logs.length %></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Admin Actions</div>
+  <% if (logs.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-state__icon"><img src="/img/empty-logs.svg" alt="No logs" /></div>
+      <div class="empty-state__text">No actions logged yet</div>
+      <div class="empty-state__subtitle">Admin actions will be recorded here</div>
+    </div>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>Target User</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% logs.forEach(log => { %>
+            <tr>
+              <td><%= new Date(log.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %> <span class="text-light"><%= new Date(log.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) %></span></td>
+              <td class="fw-500"><%= log.admin ? log.admin.name : 'Unknown' %></td>
+              <td><span class="badge badge-<%= log.action === 'credit' ? 'credit' : 'debit' %>"><%= log.action %></span></td>
+              <td><%= log.target ? log.target.name : 'N/A' %></td>
+              <td class="text-light"><%= log.details %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>

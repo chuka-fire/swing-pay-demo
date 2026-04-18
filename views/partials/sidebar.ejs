@@ -1,0 +1,38 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    Swing<span>Pay</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <% if (typeof user !== 'undefined' && user) { %>
+
+      <% if (user.role === 'admin') { %>
+        <div class="sidebar-label">Admin</div>
+        <ul>
+          <li><a href="/admin" class="<%= typeof activePage !== 'undefined' && activePage === 'admin' ? 'active' : '' %>"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a></li>
+          <li><a href="/admin/logs" class="<%= typeof activePage !== 'undefined' && activePage === 'logs' ? 'active' : '' %>"><span class="nav-icon"><i data-lucide="scroll-text"></i></span> Audit Log</a></li>
+        </ul>
+      <% } %>
+
+      <div class="sidebar-label">Account</div>
+      <ul>
+        <li><a href="/dashboard" class="<%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a></li>
+      </ul>
+
+    <% } else { %>
+      <div class="sidebar-label">Welcome</div>
+      <ul>
+        <li><a href="/login"><span class="nav-icon"><i data-lucide="log-in"></i></span> Log In</a></li>
+        <li><a href="/register"><span class="nav-icon"><i data-lucide="user-plus"></i></span> Register</a></li>
+      </ul>
+    <% } %>
+  </nav>
+
+  <% if (typeof user !== 'undefined' && user) { %>
+    <div class="sidebar-footer">
+      <a href="/logout"><i data-lucide="log-out"></i> Log out</a>
+    </div>
+  <% } %>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
