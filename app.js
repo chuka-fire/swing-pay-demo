@@ -4,6 +4,10 @@ const { MongoStore } = require('connect-mongo');
 const flash = require('connect-flash');
 const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
+const connectDB = require('./config/db');
+
+// Connect to MongoDB (required when Vercel uses app.js as the serverless entry point)
+connectDB();
 
 const app = express();
 
