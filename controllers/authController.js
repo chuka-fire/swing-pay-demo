@@ -64,7 +64,13 @@ exports.postLogin = async (req, res) => {
 
     req.session.userId = user._id;
     req.session.role = user.role;
-    res.redirect(user.role === 'admin' ? '/admin' : '/dashboard');
+    req.session.save((err) => {
+      if (err) {
+        console.error('Session save error:', err.message);
+        return res.render('login', { error: 'Something went wrong. Please try again.', layout: false });
+      }
+      res.redirect(user.role === 'admin' ? '/admin' : '/dashboard');
+    });
   } catch (err) {
     console.error('Login error:', err.message);
     res.render('login', { error: 'Something went wrong. Please try again.', layout: false });
