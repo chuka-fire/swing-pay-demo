@@ -20,13 +20,19 @@ app.use(express.json());
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Trust Vercel's reverse proxy so secure cookies work over HTTPS
+app.set('trust proxy', 1);
+
 // Sessions stored in MongoDB Atlas
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
-  cookie: { secure: false },
+  cookie: {
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+  },
 }));
 
 // Make session user available to all views
